@@ -103,7 +103,7 @@ with st.expander("💬 In einfachen Worten"):
         """
 Eine Behörde (der **Führer**) sperrt vorab einige Straßen, danach fährt eine Spedition (der **Folger**) den zeitkürzesten Weg im Rest. Die Behörde wünscht sich einen Weg, der an wenigen Menschen vorbeiführt, kann aber nur sperren, nicht lenken. Das heißt **Bilevel-Optimierung**: zwei Ebenen, die zweite reagiert auf die erste.
 
-Plant man so, als dürfe die Behörde Sperrung und Weg zugleich wählen (**High-Point-Relaxation**), verspricht die Rechnung eine geringere Belastung, als erreichbar ist. Wie oft das vorkommt, hängt vom Netz ab. Ob die Sperrung hinter diesem Plan besser ist als eine beliebige, zeigt nur die **Basisrate**: der Anteil solcher Sperrungen an allen. Bei gleich schnellen Wegen entscheidet die Annahme, ob der Folger hilft (optimistisch) oder schadet (pessimistisch).
+Plant man so, als dürfe die Behörde Sperrung und Weg zugleich wählen (**High-Point-Relaxation**), verspricht die Rechnung eine geringere Belastung, als erreichbar ist. Wie oft das vorkommt, hängt vom Netz ab. Ist eine Sperrung, die diesen Wunschweg freilässt, öfter bestmöglich als eine beliebige? Das zeigt erst der Vergleich mit allen Sperrungen. Dazu gehört die **Basisrate**, der Anteil solcher Sperrungen an allen: Ist sie hoch, kann sich der Plan kaum vom Rest abheben. Bei gleich schnellen Wegen entscheidet die Annahme, ob der Folger hilft (optimistisch) oder schadet (pessimistisch).
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/fuehrer-folger-erklaert.html)
         """
@@ -457,8 +457,8 @@ $$\text{Regret} = \frac{1}{\lvert \mathcal{O} \rvert} \sum_{X \in \mathcal{O}} \
 
 $$v^{hp} = \min_{x,\ y:\ A y \le b - B x,\ y \ge 0} a^\top x + d^\top y$$
 
-**Literatur** (aus der Literatur, Zusammenfassung gelesen; vor Veröffentlichung am Original prüfen). S. Dempe, *Foundations of Bilevel Programming*, Springer 2002 (betont Probleme mit nicht eindeutiger Reaktion der unteren Ebene: optimistisch gegen pessimistisch);
-B. Colson, P. Marcotte, G. Savard, „An overview of bilevel optimization“, Annals of Operations Research 153 (2007), 235–256. Die Bezeichnungen strong/weak Stackelberg für optimistisch/pessimistisch sind nach Suchtreffern übernommen, nicht am Original geprüft. Der Name „Stackelberg“ kommt vom Marktmodell von H. von Stackelberg (1934). Optimistisch/pessimistisch und die High-Point-Relaxation sind Lehrbuchstoff; gemessen sind hier die Anteile auf diesen erfundenen Netzen.
+**Literatur:** T. Kleinert, M. Labbé, I. Ljubić, M. Schmidt, „A Survey on Mixed-Integer Programming Techniques in Bilevel Optimization“, EURO Journal on Computational Optimization 2021 ([HAL](https://hal.science/hal-03095139)): optimistische und pessimistische Fassung (Einleitung), High-Point-Relaxation (Abschnitt 3.1).
+Die Bezeichnungen strong und weak stehen so bei L. S. Wang ([arXiv 2605.00386](https://arxiv.org/abs/2605.00386), Abschnitt 4.2). Der Name geht auf die Führer-Folger-Spiele von H. von Stackelberg (1934, 1952) zurück (nach der Übersicht). Gemessen sind hier die Anteile auf diesen erfundenen Netzen.
         """
     )
 

@@ -28,7 +28,7 @@ Der Plan (`PLAN-01-fuehrer-folger.md`) stützte sich auf Vormessungen mit einer 
 
 Netz mit Straßen e, Fahrzeit c_e (ganzzahlig, 1..cmax) und Gefahrgut-Exposition w_e (1..9, unabhängig von c). Der Führer wählt eine Sperrung X mit |X| ≤ k (k höchstens Kantenzusammenhang − 1, damit die Spedition nie abgeschnitten wird); der Folger fährt einen zeitkürzesten Weg im Restnetz.
 **Ziele des Führers:** Gefahrgut (minimiere die Exposition des Folgerwegs), Störung (maximiere sie, Worst Case), Nullsumme (maximiere die Fahrzeit). **Gleichstand** zwischen zeitgleich kürzesten Wegen: *optimistisch* (strong Stackelberg: der Folger wählt den für die Behörde besten) oder *pessimistisch* (weak Stackelberg: den schlechtesten), nie nach Kantenreihenfolge.
-Die Bezeichnungen strong/weak Stackelberg für optimistisch/pessimistisch sind in der Literatur üblich, wurden hier aber nur nach Suchtreffern und nicht am Original geprüft. Der Name Stackelberg stammt vom Marktmodell von 1934; die Übertragung auf Optimierung auf zwei Ebenen ist eine spätere Modellierung. Die Formeln stehen im 📐-Expander der App.
+Die Bezeichnungen strong (optimistisch) und weak (pessimistisch) stehen so bei L. S. Wang ([arXiv 2605.00386](https://arxiv.org/abs/2605.00386), Abschnitt 4.2). Der Name geht auf die Führer-Folger-Spiele von H. von Stackelberg (1934, 1952) zurück; die Formulierung auf zwei Ebenen wurde nach der Übersicht von Kleinert u. a. (2021) zuerst von Bracken und McGill (1973) benutzt. Die Formeln stehen im 📐-Expander der App.
 
 **Netzfamilien dieser Demo.** Zahlen verschiedener Familien werden nie unter demselben Namen verglichen; andere Demos der Linie benutzen eigene Netze.
 
@@ -102,8 +102,8 @@ Gelesen:
 | 1..100 | 0,5 % | 4,0 % | 0,0 % | 0,53 | 62,5 % |
 | 1..1000 | 0,0 % | 1,0 % | 0,0 % | 0,00 | 66,5 % |
 
-Bei Fahrzeiten 1..1000 waren es 0 von 200 Instanzen mit verschiedenen Optima (Gefahrgut), also mit etwa 95 % Sicherheit höchstens etwa 1,5 % (Dreierregel, 3/n). Mal 100 genommene Fahrzeiten (Kosten 1..9) geben denselben Anteil wie ohne Faktor (15,5 %): Die Spannweite wirkt, die Skala nicht. Der Regret steigt nicht von Anfang an, sondern von 5,52 (1..1) auf 8,09 (1..2) und fällt erst dahinter.
-Die Nullsumme zeigt in jeder Zeile 0,0 % (Konstruktion). Die Reihe „Regret“ ist nicht monoton, „verschiedene Optima“ (Gefahrgut und Störung) fallen streng; die Demo hängt ihr Verdikt an keine Schwelle, sondern nennt die Zahlen.
+Bei Fahrzeiten 1..1000 waren es 0 von 200 Instanzen mit verschiedenen Optima (Gefahrgut), also mit etwa 95 % Sicherheit höchstens etwa 1,5 % (Dreierregel, 3/n). Mal 100 genommene Fahrzeiten (Kosten 1..9) geben denselben Anteil wie ohne Faktor (15,5 %): Die Spannweite wirkt, die Skala nicht. Der Regret ist nicht monoton: Er steigt von 5,52 (1..1) auf 8,09 (1..2) und fällt erst dahinter.
+Die Nullsumme zeigt in jeder Zeile 0,0 % (Konstruktion). Die Anteile „verschiedene Optima“ (Gefahrgut und Störung) fallen dagegen streng; die Demo hängt ihr Verdikt an keine Schwelle, sondern nennt die Zahlen.
 
 ### Ohne Netz: das lineare Mini-Beispiel (n = 400 je Zeile, Zufalls-Seeds ab 200001)
 
@@ -137,7 +137,7 @@ Maximiert die Behörde die Fahrzeit, ist die High-Point-Relaxation der **längst
 * **Keine Browser- und Cloud-Messung:** Die Rechenzeiten in der Cloud sind nicht gemessen; die App nennt die Zeit am Spinner. Die Netzbilder sind nur im Rechner getestet (AppTest), nicht mit echtem Mausklick; die Sperrung wird über eine Auswahlliste gesetzt.
 * **Überlappende Stichproben:** Die Zeile 1..9 der Spannweitenreihe (n = 200, Zufalls-Seeds 700001 bis 700200) gehört zu den 1000 Instanzen von Gitter 5×5 bei k = 2 (Zufalls-Seeds 700001 bis 701000); sie ist keine unabhängige Wiederholung. Die Netzzellen anderer Familien ziehen aus denselben Zufalls-Seeds andere Netze.
 * **Der High-Point-Weg bei Gleichstand der Exposition** ist einer von mehreren möglichen (kürzeste Fahrzeit unter gleichen).
-* **Literatur nur zur Orientierung:** S. Dempe, *Foundations of Bilevel Programming*, Springer 2002 (nicht eindeutige Reaktion der unteren Ebene: optimistisch gegen pessimistisch) und B. Colson, P. Marcotte, G. Savard, „An overview of bilevel optimization“, Annals of Operations Research 153 (2007), 235–256. Beide nach Zusammenfassungen genannt, nicht im Volltext gelesen; Angaben vor Veröffentlichung am Original prüfen. Optimistisch/pessimistisch und die High-Point-Relaxation sind Lehrbuchstoff; gemessen sind hier die Anteile auf diesen erfundenen Netzen.
+* **Literatur:** T. Kleinert, M. Labbé, I. Ljubić, M. Schmidt, „A Survey on Mixed-Integer Programming Techniques in Bilevel Optimization“, EURO Journal on Computational Optimization 2021 ([HAL](https://hal.science/hal-03095139)): optimistische und pessimistische Fassung (Einleitung), High-Point-Relaxation (Abschnitt 3.1). Beide Begriffe sind nicht von dieser Demo; gemessen sind hier die Anteile auf diesen erfundenen Netzen.
 
 ## Tests
 
